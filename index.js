@@ -3,12 +3,8 @@ const app = express();
 
 app.use(express.json());
 
-app.get('/', (req, res) => {
-  res.send('LINE Bot is running!');
-});
-
-app.post('/', (req, res) => {
-  res.sendStatus(200);
+app.all('/', (req, res) => {
+  res.status(200).send('OK');
 });
 
 module.exports = app;
