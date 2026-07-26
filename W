@@ -1,23 +1,19 @@
-const http = require('http');
+const express = require('express');
+const app = express();
 
-const server = http.createServer((req, res) => {
-  if (req.method === 'POST') {
-    let body = '';
-    req.on('data', chunk => {
-      body += chunk.toString();
-    });
-    req.on('end', () => {
-      console.log(body);
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ status: 'success' }));
-    });
-  } else {
-    res.writeHead(405, { 'Content-Type': 'text/plain' });
-    res.end('Method Not Allowed');
-  }
+app.use(express.json());
+
+app.get('/', (req, res) => {
+  res.send('LINE Bot is running!');
 });
 
-server.listen(3000, () => {
-  console.log('Server is running');
+app.post('/', (req, res) => {
+  res.sendStatus(200);
 });
+
+app.post('/api/webhook', (req, res) => {
+  res.sendStatus(200);
+});
+
+module.exports = app;
 
