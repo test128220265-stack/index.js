@@ -1,5 +1,4 @@
 module.exports = async (req, res) => {
-  // เช็คว่าเป็น POST request จาก LINE หรือไม่
   if (req.method === 'POST') {
     const events = req.body.events;
     
@@ -9,12 +8,11 @@ module.exports = async (req, res) => {
           const userMessage = event.message.text;
           const replyToken = event.replyToken;
 
-          // ฟังก์ชันตอบกลับข้อความ
           await fetch('https://api.line.me/v2/bot/message/reply', {
             method: 'POST',
             headers: {
               'Content-Type': 'application/json',
-              'Authorization': `Bearer ใส่_Channel_Access_Token_ของคุณตรงนี้`
+              'Authorization': `Bearer ys0ZpnEy6H0vRwrYD6zRFWtgyGhdI2/J+GrlFejSIU4OdfF07247hJCLbyzbWf9Flvq0v6gdRMsYwQJd9n0Qtjer3SYKeKEhqPL721NaMdzgcPYgSKWhW9zYXTc3gAMqaAWfDwS5A/PBeFulLCgVuwdB04t89/1O/w1cDnyilFU=`
             },
             body: JSON.stringify({
               replyToken: replyToken,
